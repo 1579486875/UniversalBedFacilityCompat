@@ -221,7 +221,7 @@ A 模组的床只认 A 模组自己的家具，B 模组的衣柜作用不到 A �
 
 ## 床铺增益建筑通用兼容补丁
 
-> **📦 下载**：[最新版本（Release）](https://github.com/1579486875/UniversalBedFacilityCompat/发布包/latest) —— 下载 zip，解压后把整个文件夹放进 RimWorld 的 `Mods\` 目录即可（需要 Harmony）。
+> **📦 下载**：[最新版本（Release）](https://github.com/1579486875/UniversalBedFacilityCompat/releases/latest) —— 下载 zip，解压后把整个文件夹放进 RimWorld 的 `Mods\` 目录即可（需要 Harmony）。
 
 > **一句话**：打通模组之间「床」与「床用家具」的壁垒 ——
 > 让你的**模组床**能用上别的模组的衣柜，也让别的模组的衣柜能作用于你的模组床。
