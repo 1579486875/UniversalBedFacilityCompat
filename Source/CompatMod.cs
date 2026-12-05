@@ -51,6 +51,13 @@ namespace UniversalBedFacilityCompat
         /// </summary>
         private static bool patchesApplied;
 
+        /// <summary>
+        /// 模组入口。构造函数完成两件事：读设置、装 Harmony 补丁（如果开关允许）。
+        ///
+        /// 幂等靠上面的 <c>patchesApplied</c>：`Mod` 构造函数抛异常后会被重试，
+        /// 而 Harmony 补丁是**叠加**的 —— 没有守卫的话，重试会在同一方法上再套一层
+        /// Postfix，表现就是「越操作越卡」。成功与失败都要把它置 true。
+        /// </summary>
         public CompatMod(ModContentPack content) : base(content)
         {
             // GetSettings<T>() 会去磁盘上读玩家的设置文件（没有的话就用默认值），

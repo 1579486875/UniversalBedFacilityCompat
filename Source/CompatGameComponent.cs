@@ -108,6 +108,14 @@ namespace UniversalBedFacilityCompat
         {
         }
 
+        /// <summary>
+        /// 每个 tick 都会进来一次，但**稳定后第一件事就 return** ——
+        /// 只做一次「世代号比较 + 一个 bool 判断」，没有遍历、没有分配。
+        ///
+        /// 真正干活（自检 / 重链）只在两种情况发生：
+        /// ① 首次 tick；② 玩家在设置界面点了「重新扫描」（世代号会 +1）。
+        /// 所以它不是热路径，挂机几小时也不会积累开销。
+        /// </summary>
         public override void GameComponentTick()
         {
             // 先看玩家有没有点过「重新扫描」。点过就意味着引擎重跑了一遍初始化，

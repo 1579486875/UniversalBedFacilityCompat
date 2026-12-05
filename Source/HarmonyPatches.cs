@@ -40,6 +40,13 @@ namespace UniversalBedFacilityCompat
     internal static class Patch_CompProperties_Facility_ResolveReferences
     {
         [HarmonyPostfix]
+        /// <summary>
+        /// 在 <c>CompProperties_Facility.ResolveReferences</c> 跑完之后，把该设施
+        /// 补进「可被哪些床使用」的登记表。
+        ///
+        /// 为什么安全：原版方法体没被改动（Postfix 只在它返回后追加动作），
+        /// 而且补丁本身不加任何自定义 Def —— 卸载后存档里只留一个空组件登记项。
+        /// </summary>
         internal static void Postfix(CompProperties_Facility __instance, ThingDef parentDef)
         {
             // __instance 是 Harmony 的一个约定名，指「被补丁的那个对象本身」，
