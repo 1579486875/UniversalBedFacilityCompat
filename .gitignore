@@ -43,3 +43,9 @@ keystore.local
 .env
 .env.*
 !.env.example
+
+# ── 构建产物与临时目录（2026-12-09 R206-R255 审查补齐）──
+*.pdb
+*.mdb
+_scratch
+临时*
