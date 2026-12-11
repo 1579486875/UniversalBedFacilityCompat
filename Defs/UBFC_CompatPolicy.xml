@@ -73,6 +73,8 @@
         </excludedFacilities>
     -->
     <excludedFacilities />
+    <!-- excludedBeds 与上面同理：空节点必须写出来，否则按文档打补丁会 0 命中。
+         它挡的是「床」——被点名的床保持原版行为，不接受本模组的通用链接注入。 -->
     <excludedBeds />
   </UniversalBedFacilityCompat.CompatPolicyDef>
 
