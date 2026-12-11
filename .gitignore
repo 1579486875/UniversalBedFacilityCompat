@@ -49,3 +49,6 @@ keystore.local
 *.mdb
 _scratch
 临时*
+
+# 构建产物与临时文件（2026-12-11 补充）
+Assets.zip*
